@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { PaymentMethod } from '@/shared/types';
@@ -24,7 +24,7 @@ export default function CheckoutForm() {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors },
   } = useForm<CheckoutSchema>({
     resolver: zodResolver(checkoutSchema),
@@ -37,9 +37,10 @@ export default function CheckoutForm() {
     },
   });
 
-  const paymentMethod = watch('paymentMethod');
+  const paymentMethod = useWatch({ control, name: 'paymentMethod' });
 
   const onSubmit = (_data: CheckoutSchema) => {
+    console.log(_data);
     setSubmitted(true);
   };
 
